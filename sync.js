@@ -85,7 +85,7 @@ async function connect(){
  if(needsSave)await window.__helgesenSaveRaw();
  if(token!==generation)return;
  running=true;
- unsubscribe=collection.onSnapshot(async snap=>{
+ unsubscribe=collection.onSnapshot({includeMetadataChanges:true},async snap=>{
    if(token!==generation)return;
    try{if(snap.metadata?.fromCache){status('Frakoblet. Venter på serverbekreftelse før skydata brukes.');return;}await queueRemote(snap.docs,token);if(!syncBusy)status(Object.keys(state.syncOutbox||{}).length?'Tilkoblet. Noen endringer venter på overføring.':'Tilkoblet Firebase. Endringer synkroniseres automatisk.')}
    catch(e){status('Synkroniseringsfeil: '+e.message)}
